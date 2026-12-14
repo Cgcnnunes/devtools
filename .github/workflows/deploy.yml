@@ -15,31 +15,39 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  validate:
+    name: Validate Code
     # Pull requests already run CI, so a pull request run only plans and packages.
     if: github.event_name != 'pull_request'
-    uses: ./.github/workflows/quality.yml
+    uses: ./.github/workflows/validate-code.yml
 
   plan:
     name: plan
-    needs: quality
-    # Skipping quality is only for pull requests, which CI already checks. A merge is never planned unchecked.
-    if: ${{ !cancelled() && (needs.quality.result == 'success' || (needs.quality.result == 'skipped' && github.event_name == 'pull_request')) }}
+    needs: validate
+    # Skipping validation is only for pull requests, which CI already checks. A merge is never planned unchecked.
+    if: ${{ !cancelled() && (needs.validate.result == 'success' || (needs.validate.result == 'skipped' && github.event_name == 'pull_request')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       deploy: ${{ steps.plan.outputs.deploy }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - id: plan
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Plan the deploys
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -50,7 +58,7 @@ jobs:
   deploy-chrome-extension:
     name: deploy ${{ matrix.tool.name }}
     needs: plan
-    # A status function is required: on pull requests quality is skipped, and GitHub would
+    # A status function is required: on pull requests validation is skipped, and GitHub would
     # otherwise skip this job too because an ancestor in its chain was skipped.
     if: ${{ !cancelled() && needs.plan.result == 'success' && fromJSON(needs.plan.outputs.deploy)['chrome-extension'][0] != null }}
     strategy:
@@ -69,18 +77,22 @@ jobs:
 
   deployed:
     name: deployed
-    needs: [quality, plan, deploy-chrome-extension]
+    needs: [validate, plan, deploy-chrome-extension]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+
       - name: Require every job to have succeeded and every planned deploy to have run
         env:
           NEEDS: ${{ toJSON(needs) }}

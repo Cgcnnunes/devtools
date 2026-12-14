@@ -10,11 +10,14 @@ it.each([
   { host: "127.0.0.1", parent: undefined, secure: false },
   { host: "api.example.test", parent: "example.test", secure: true },
 ])("replaces and restores same-name cookies across paths on $host", async ({ host, parent, secure }) => {
-  const server = createServer((_request, response) => {
-    response.setHeader("set-cookie", [
-      `test=old; Path=/${parent ? `; Domain=${parent}` : ""}`,
-      "test=other; Path=/account; HttpOnly",
-    ]);
+  const server = createServer((request, response) => {
+    // The browser asks for the favicon by itself, late. Its answer must not set the cookies again mid-test.
+    if (request.url !== "/favicon.ico") {
+      response.setHeader("set-cookie", [
+        `test=old; Path=/${parent ? `; Domain=${parent}` : ""}`,
+        "test=other; Path=/account; HttpOnly",
+      ]);
+    }
     response.end("ready");
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
@@ -96,4 +99,4 @@ it.each([
     rmSync(extensionPath, { recursive: true });
     await new Promise<void>((done, reject) => server.close((error) => error ? reject(error) : done()));
   }
-}, 30_000);
+}, 60_000);

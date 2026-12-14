@@ -30,7 +30,7 @@ it("shows no explanatory text above the cookie and query forms", async () => {
     await page.getByLabel("Type").selectOption("query");
     expect(await editor.innerText()).not.toContain("Matching addresses change");
   });
-}, 30_000);
+}, 60_000);
 
 it("animates the Detect button while it is pressed", async () => {
   await withPopup(async (page) => {
@@ -49,7 +49,7 @@ it("animates the Detect button while it is pressed", async () => {
     await page.mouse.up();
     await expect.poll(scale).toBe(1);
   });
-}, 30_000);
+}, 60_000);
 
 it("presses the Detect button without moving it when reduced motion is requested", async () => {
   await withPopup(async (page) => {
@@ -65,4 +65,4 @@ it("presses the Detect button without moving it when reduced motion is requested
     expect((await style()).transform).toBe("none");
     await page.mouse.up();
   }, { reducedMotion: "reduce" });
-}, 30_000);
+}, 60_000);

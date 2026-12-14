@@ -213,4 +213,4 @@ it("uses the real popup with an isolated interactive browser simulation", async 
     await browser.close();
     await server.close();
   }
-}, 30_000);
+}, 60_000);

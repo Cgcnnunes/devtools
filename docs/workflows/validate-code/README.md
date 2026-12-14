@@ -1,12 +1,12 @@
-# Quality
+# Validate Code
 
 The repository checks, written once: lint, type check, tests and build.
 
-Source: [.github/workflows/quality.yml](../../../.github/workflows/quality.yml)
+Source: [.github/workflows/validate-code.yml](../../../.github/workflows/validate-code.yml)
 
 ## What it does
 
-Quality installs the project, then runs the checks one after the other. If a
+Validate Code installs the project, then runs the checks one after the other. If a
 check fails, the rest are skipped and the run is red. It exists so that
 [CI](../ci/README.md) and [Deploy](../deploy/README.md) always run exactly the
 same checks.
@@ -36,7 +36,7 @@ flowchart TD
 
 | Job | What it does | Time limit |
 | --- | --- | --- |
-| `quality` | Runs, in order: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. | 15 minutes |
+| `validate` | Runs, in order: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. | 15 minutes |
 
 ## Permissions
 

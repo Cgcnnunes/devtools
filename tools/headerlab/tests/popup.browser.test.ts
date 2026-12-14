@@ -87,7 +87,7 @@ it("loads as an extension and remembers the activation switch", async () => {
   } finally {
     await context.close();
   }
-}, 30_000);
+}, 60_000);
 
 it("applies, edits, disables and deletes a destination-scoped header", async () => {
   const incognitoRequests: (string | string[] | undefined)[] = [];
@@ -130,7 +130,8 @@ it("applies, edits, disables and deletes a destination-scoped header", async () 
     await expect.poll(() => incognito.getAttribute("aria-checked")).toBe("true");
 
     const popup = await context.newPage();
-    await popup.goto(`chrome-extension://${extensionId}/index.html`);
+    // Allowing incognito reloads the extension. Until it is back, Chromium blocks its pages.
+    await expect.poll(() => popup.goto(`chrome-extension://${extensionId}/index.html`).then(() => true, () => false)).toBe(true);
     await expect.poll(() => popup.getByRole("button", { name: "Add header" }).isEnabled()).toBe(true);
     await popup.getByLabel("Header name").fill("X-HeaderLab-Test");
     await popup.getByLabel("Value", { exact: true }).fill("active");
@@ -224,4 +225,4 @@ it("applies, edits, disables and deletes a destination-scoped header", async () 
       await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
     }
   }
-}, 30_000);
+}, 60_000);

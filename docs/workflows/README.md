@@ -12,8 +12,8 @@ flowchart LR
     PR --> Deploy
     Merge(["merge to main"]) --> Deploy
     Manual(["manual run"]) --> Deploy
-    CI --> Quality
-    Deploy --> Quality
+    CI --> Validate["Validate Code"]
+    Deploy --> Validate
     Deploy --> Extension["Deploy Chrome extension"]
 ```
 
@@ -22,7 +22,7 @@ flowchart LR
 | Workflow | Triggered by | In one line |
 | --- | --- | --- |
 | [CI](ci/README.md) | a pull request | Checks the pull request. |
-| [Quality](quality/README.md) | CI and Deploy | Runs lint, type check, tests and build. |
+| [Validate Code](validate-code/README.md) | CI and Deploy | Runs lint, type check, tests and build. |
 | [Deploy](deploy/README.md) | a merge, a pull request or a manual run | Releases the tools whose version has no release yet. |
 | [Deploy Chrome extension](deploy-chrome-extension/README.md) | Deploy | Builds one extension and publishes it as a GitHub release. |
 

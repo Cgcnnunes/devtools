@@ -317,10 +317,10 @@ describe("deploy workflows", () => {
     expect(jobBlock(deploy(), "deployed")).toMatch(/^ {4}if: .*always\(\)/m);
   });
 
-  it("plans after a skipped quality job only on pull requests, so a merge is never planned unchecked", () => {
+  it("plans after a skipped validate job only on pull requests, so a merge is never planned unchecked", () => {
     const job = jobBlock(deploy(), "plan");
     expect(job, "status function in if").toMatch(/^ {4}if: .*(!cancelled\(\)|always\(\)|!failure\(\))/m);
-    expect(job, "skip only on pull requests").toContain("needs.quality.result == 'skipped' && github.event_name == 'pull_request'");
+    expect(job, "skip only on pull requests").toContain("needs.validate.result == 'skipped' && github.event_name == 'pull_request'");
   });
 
   // Merges queue instead of cancelling, so a hung job would hold every later deploy for six hours.
