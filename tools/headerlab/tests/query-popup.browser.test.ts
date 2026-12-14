@@ -75,4 +75,4 @@ it("manages query rules and conflicts through the extension popup", async () => 
     rmSync(extensionPath, { recursive: true });
     await new Promise<void>((done, reject) => server.close((error) => error ? reject(error) : done()));
   }
-}, 30_000);
+}, 60_000);

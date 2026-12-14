@@ -85,4 +85,4 @@ it("replaces a matching document address without reloading and rejects stale add
     rmSync(extensionPath, { recursive: true });
     await new Promise<void>((done, reject) => server.close((error) => error ? reject(error) : done()));
   }
-}, 30_000);
+}, 60_000);

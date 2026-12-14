@@ -49,4 +49,4 @@ it.each([
     rmSync(extensionPath, { recursive: true });
     await new Promise<void>((done, reject) => server.close((error) => error ? reject(error) : done()));
   }
-}, 30_000);
+}, 60_000);

@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import { resolve } from "node:path";
 import packageJson from "./package.json" with { type: "json" };
 
@@ -18,6 +18,10 @@ export default defineConfig({
   },
   define: {
     __HEADERLAB_VERSION__: JSON.stringify(packageJson.version),
+  },
+  test: {
+    // Chromium writes extension rules to disk, which takes seconds on Windows. The default is one second.
+    expect: { poll: { timeout: 10_000 } },
   },
   plugins: [
     {
