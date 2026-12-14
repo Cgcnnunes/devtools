@@ -7,9 +7,9 @@ Source: [.github/workflows/ci.yml](../../../.github/workflows/ci.yml)
 ## What it does
 
 CI runs the repository checks on a pull request: lint, type check, tests and
-build. It does this by calling the [Quality](../quality/README.md) workflow. The
+build. It does this by calling the [Validate Code](../validate-code/README.md) workflow. The
 result is the green tick or red cross on the pull request, named
-`quality / quality`. CI never publishes anything.
+`Validate Code / Validate Code`. CI never publishes anything.
 
 ## Triggered
 
@@ -24,15 +24,15 @@ CI does not run when something is merged into `main`.
 
 ```mermaid
 flowchart LR
-    PR(["pull request into main"]) --> Quality["quality<br/>calls the Quality workflow"]
-    Quality --> Result(["green tick or red cross<br/>on the pull request"])
+    PR(["pull request into main"]) --> Validate["validate<br/>calls the Validate Code workflow"]
+    Validate --> Result(["green tick or red cross<br/>on the pull request"])
 ```
 
 ## Jobs
 
 | Job | What it does | Time limit |
 | --- | --- | --- |
-| `quality` | Calls the [Quality](../quality/README.md) workflow. | 15 minutes, set in Quality |
+| `validate` | Calls the [Validate Code](../validate-code/README.md) workflow. | 15 minutes, set in Validate Code |
 
 ## Permissions
 

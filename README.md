@@ -53,7 +53,7 @@ Turborepo task in each workspace that defines it.
   `package.json`, in that interface.
 - `packages/<name>/`: shared packages added when needed.
 - `.github/workflows/`: `ci.yml` checks pull requests, `deploy.yml` releases
-  tools, `deploy-<type>.yml` deploys one tool of that type, and `quality.yml`
+  tools, `deploy-<type>.yml` deploys one tool of that type, and `validate-code.yml`
   holds the checks both share.
 - `.github/scripts/release.ts`: finds the tools to deploy and builds their tags.
 - `docs/workflows/`: one page per workflow, with the same chapters and a
@@ -71,8 +71,8 @@ explained, with a diagram, in [docs/workflows](docs/workflows/README.md).
 
 ```mermaid
 flowchart LR
-    Merge["Merge to main"] --> Quality["quality<br/>lint, typecheck, tests, build"]
-    Quality --> Plan["plan<br/>tools with an unreleased version"]
+    Merge["Merge to main"] --> Validate["validate<br/>lint, typecheck, tests, build"]
+    Validate --> Plan["plan<br/>tools with an unreleased version"]
     Plan --> Deploy["deploy, one job per tool<br/>creates its tag and release"]
     Deploy --> Gate["deployed<br/>fails if a deploy failed or did not run"]
 ```

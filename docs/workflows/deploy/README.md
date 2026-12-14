@@ -35,8 +35,8 @@ push cancels the older run.
 
 ```mermaid
 flowchart TD
-    Start(["merge to main, pull request or manual run"]) --> Quality["quality<br/>runs the checks<br/>skipped on pull requests"]
-    Quality --> Plan["plan<br/>which tools have an unreleased version?"]
+    Start(["merge to main, pull request or manual run"]) --> Validate["validate<br/>runs the checks<br/>skipped on pull requests"]
+    Validate --> Plan["plan<br/>which tools have an unreleased version?"]
     Plan -->|"some"| Deploy["deploy-chrome-extension<br/>one run per tool"]
     Plan -->|"none"| Gate
     Deploy -->|"on main"| Release["tag and GitHub release"]
@@ -50,8 +50,8 @@ flowchart TD
 
 | Job | What it does | Runs when | Time limit |
 | --- | --- | --- | --- |
-| `quality` | Calls the [Quality](../quality/README.md) workflow. | A merge or a manual run. Not on pull requests, where [CI](../ci/README.md) already did it. | 15 minutes |
-| `plan` | Lists the tools and picks the ones to deploy. | After `quality` passed, or on a pull request. | 10 minutes |
+| `validate` | Calls the [Validate Code](../validate-code/README.md) workflow. | A merge or a manual run. Not on pull requests, where [CI](../ci/README.md) already did it. | 15 minutes |
+| `plan` | Lists the tools and picks the ones to deploy. | After `validate` passed, or on a pull request. | 10 minutes |
 | `deploy-chrome-extension` | One run per picked tool. Calls [Deploy Chrome extension](../deploy-chrome-extension/README.md). | When `plan` picked at least one tool. | 10 and 5 minutes, set there |
 | `deployed` | The gate. Fails if a job failed, or if a deploy was planned but did not run. | Always, even after a failure. | 5 minutes |
 
@@ -77,7 +77,7 @@ uses that permission. Everything that runs `npm` stays read only.
 
 | You see | It means | Do this |
 | --- | --- | --- |
-| `quality` is red | A check failed. Nothing was released. | Fix it, or click **Re-run failed jobs** if it was a flaky test. |
+| `validate` is red | A check failed. Nothing was released. | Fix it, or click **Re-run failed jobs** if it was a flaky test. |
 | `plan` is red | It could not read the tools or ask GitHub for releases. | Read the log, then **Re-run failed jobs**. |
 | `deploy …` is red | Build, zip or publish failed for one tool. | Read the log, then **Re-run failed jobs**. If it says the release already exists, raise the version. |
 | `deployed` is red | A job failed, or a deploy was planned but did not run. | Fix the job named in the message. |
