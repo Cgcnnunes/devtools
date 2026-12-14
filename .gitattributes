@@ -1,0 +1,2 @@
+# Check out every text file with LF, on every system. The tests and the hooks read these files line by line.
+* text=auto eol=lf

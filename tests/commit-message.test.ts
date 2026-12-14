@@ -4,8 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+// Run through Node, not the .bin shim: Windows cannot start that shim without a shell.
+const commitlint = "node_modules/@commitlint/cli/cli.js";
+
 function lint(message: string) {
-  return spawnSync("node_modules/.bin/commitlint", [], {
+  return spawnSync(process.execPath, [commitlint], {
     encoding: "utf8",
     input: message,
   });
@@ -16,7 +19,7 @@ function lintEdit(message: string) {
   const file = join(directory, "message");
   try {
     writeFileSync(file, message);
-    return spawnSync("node_modules/.bin/commitlint", ["--edit", file], {
+    return spawnSync(process.execPath, [commitlint, "--edit", file], {
       encoding: "utf8",
     });
   } finally {
